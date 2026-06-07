@@ -1,0 +1,92 @@
+version: "3.9"
+
+services:
+  node1:
+    build: .
+    container_name: node1
+    environment:
+      NODE_ID: node1
+      MODE: paxos
+    volumes:
+      - ./logs:/app/logs
+      - ./keys:/app/keys
+    networks:
+      - consensus-net
+
+  node2:
+    build: .
+    container_name: node2
+    environment:
+      NODE_ID: node2
+      MODE: paxos
+    volumes:
+      - ./logs:/app/logs
+      - ./keys:/app/keys
+    networks:
+      - consensus-net
+
+  node3:
+    build: .
+    container_name: node3
+    environment:
+      NODE_ID: node3
+      MODE: paxos
+    volumes:
+      - ./logs:/app/logs
+      - ./keys:/app/keys
+    networks:
+      - consensus-net
+
+  node4:
+    build: .
+    container_name: node4
+    environment:
+      NODE_ID: node4
+      MODE: paxos
+    volumes:
+      - ./logs:/app/logs
+      - ./keys:/app/keys
+    networks:
+      - consensus-net
+
+  node5:
+    build: .
+    container_name: node5
+    environment:
+      NODE_ID: node5
+      MODE: paxos
+    volumes:
+      - ./logs:/app/logs
+      - ./keys:/app/keys
+    networks:
+      - consensus-net
+
+  client:
+    build: .
+    container_name: client
+    command: sleep infinity
+    volumes:
+      - ./logs:/app/logs
+      - ./keys:/app/keys
+    networks:
+      - consensus-net
+
+  adversary:
+    build: .
+    container_name: adversary
+    ports:
+      - "8006:8000"
+    environment:
+      NODE_ID: adversary
+      MODE: pbft
+      MALICIOUS: "true"
+    command: python -m src.adversary
+    volumes:
+      - ./logs:/app/logs
+      - ./keys:/app/keys
+    networks:
+      - consensus-net
+
+networks:
+  consensus-net:
+    driver: bridge
